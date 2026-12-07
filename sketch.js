@@ -86,6 +86,7 @@ function setup() {
 
   // every second the normal enemies spawn a little more often (down to a limit)
   setInterval(() => REGULAR.forEach((t) => { if (t.spawn > 20) t.spawn--; }), 1000);
+  document.addEventListener("contextmenu", (e) => e.preventDefault());
 }
 
 function draw() {
