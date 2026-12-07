@@ -38,6 +38,8 @@ const BOSS = TYPES[6];
 BOSS.m = 2; // the boss uses a slightly different hit test
 const REGULAR = TYPES.slice(0, 6); // upgrades only touch the six normal enemies
 
+window.addEventListener("contextmenu", (e) => e.preventDefault(), true);
+
 // The fake "Coolboard": size, name, x position (width / this), score text, y position
 const COOLBOARD = [
   [30, "hobbol:",              1.55, "100000 points", 150],
@@ -86,7 +88,6 @@ function setup() {
 
   // every second the normal enemies spawn a little more often (down to a limit)
   setInterval(() => REGULAR.forEach((t) => { if (t.spawn > 20) t.spawn--; }), 1000);
-  document.addEventListener("contextmenu", (e) => e.preventDefault());
 }
 
 function draw() {
